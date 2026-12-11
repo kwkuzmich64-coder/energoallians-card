@@ -160,6 +160,14 @@
   .project figcaption { padding: var(--v-4); display: grid; gap: .25em; }
   .project figcaption b { font-weight: 600; }
   .project figcaption span { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .project--more { padding: var(--v-5); align-content: center; background: var(--v-surface-tint); }
+  .group__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--v-4); }
+  .group__item { padding: var(--v-5); border-radius: var(--v-radius); background: var(--v-surface); box-shadow: var(--v-e1), var(--v-edge); display: grid; gap: .2em; align-content: start; }
+  .group__item b { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-base); text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
+  .group__item span { font-weight: 500; }
+  .group__item small { font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .group__item--self { border-top: 3px solid var(--v-accent); }
+  @media (max-width: 860px) { .group__grid { grid-template-columns: 1fr 1fr; gap: var(--v-3); } .group__item { padding: var(--v-4); min-width: 0; } }
   @media (max-width: 860px) { .dop { grid-template-columns: 1fr; gap: var(--v-5); } .projects { grid-template-columns: 1fr; } }
 
   /* финал */
@@ -190,7 +198,7 @@
   }
   @media (max-width: 600px) and (max-height: 760px) { .close__hint { display: none; } }
   @media (max-width: 860px) {
-    .hero__tel, .strip span, .goods__list span, .steps4 p, .dop__box li span, .project figcaption span, .close__hint, .close__meta, .foot,
+    .hero__tel, .strip span, .goods__list span, .steps4 p, .dop__box li span, .project figcaption span, .group__item small, .close__hint, .close__meta, .foot,
     .v-page .v-label, .close__meta b { font-size: .95rem; }
   }
 </style>
@@ -266,14 +274,19 @@
             <li><b>Тройники и переходы</b><span>штампованные, точеные, сварные</span></li>
             <li><b>Заглушки и днища</b><span>в том числе плоские заглушки с ребрами жесткости</span></li>
             <li><b>Трубопроводные блоки и опоры</b><span>укрупненные сборочные единицы, опорно-подвесные системы</span></li>
+            <li><b>Фланцы, арматура и метизы</b><span>поставляем из производств Группы машиностроительных предприятий</span></li>
             <li><b>Котельное оборудование</b><span>паровые и водогрейные котлы, котельно-вспомогательное оборудование</span></li>
           </ul>
         </div>
         <div class="goods__figs" data-v-in data-v-in-self>
-          <figure class="goods__fig"><img src="assets/otvod.jpg" alt="Отвод крутоизогнутый" width="1495" height="1058" loading="lazy" decoding="async"><figcaption>Отводы</figcaption></figure>
-          <figure class="goods__fig"><img src="assets/troynik.jpg" alt="Тройник штампованный" width="1680" height="1658" loading="lazy" decoding="async"><figcaption>Тройники</figcaption></figure>
-          <figure class="goods__fig"><img src="assets/perehod.jpg" alt="Переход штампованный" width="1680" height="1536" loading="lazy" decoding="async"><figcaption>Переходы</figcaption></figure>
-          <figure class="goods__fig"><img src="assets/dnishche.jpg" alt="Днище эллиптическое" width="1385" height="793" loading="lazy" decoding="async"><figcaption>Заглушки и днища</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/otvod.jpg" alt="Отвод крутоизогнутый" width="1495" height="1058" loading="lazy" decoding="async"><figcaption>Отвод крутоизогнутый</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/otvod-gnut.jpg" alt="Отвод гнутый" width="1680" height="1056" loading="lazy" decoding="async"><figcaption>Отвод гнутый</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/otvod-stamp.jpg" alt="Отвод штампованный" width="1680" height="1510" loading="lazy" decoding="async"><figcaption>Отвод штампованный</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/troynik.jpg" alt="Тройник штампованный" width="1680" height="1658" loading="lazy" decoding="async"><figcaption>Тройник штампованный</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/troynik-tochen.jpg" alt="Тройник точеный" width="1680" height="1588" loading="lazy" decoding="async"><figcaption>Тройник точеный</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/perehod.jpg" alt="Переход штампованный" width="1680" height="1536" loading="lazy" decoding="async"><figcaption>Переход</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/dnishche.jpg" alt="Днище эллиптическое" width="1385" height="793" loading="lazy" decoding="async"><figcaption>Днище эллиптическое</figcaption></figure>
+          <figure class="goods__fig"><img src="assets/zaglushka.jpg" alt="Заглушка" width="1680" height="1899" loading="lazy" decoding="async"><figcaption>Заглушка</figcaption></figure>
         </div>
       </div>
     </section>
@@ -339,6 +352,35 @@
             <img src="assets/proekt-seversk.jpg" alt="ТЭЦ Северск" width="1800" height="2200" loading="lazy" decoding="async">
             <figcaption><b>ТЭЦ г. Северск</b><span>Замена части главного паропровода турбоагрегата №6 · заказчик АО «ОТЭК»</span></figcaption>
           </figure>
+          <figure class="project">
+            <img src="assets/proekt-gusinoozersk.jpg" alt="Гусиноозерская ГРЭС" width="1800" height="2200" loading="lazy" decoding="async">
+            <figcaption><b>Гусиноозерская ГРЭС, блоки 1–3</b><span>Замена элементов котлоагрегата ДПМ-2 · заказчик ОАО ТКЗ «Красный Котельщик»</span></figcaption>
+          </figure>
+          <figure class="project">
+            <img src="assets/proekt-salavat.jpg" alt="Ново-Салаватская ТЭЦ" width="1800" height="2200" loading="lazy" decoding="async">
+            <figcaption><b>Ново-Салаватская ТЭЦ</b><span>Выработка пара с возможностью генерации · заказчик ООО «ЭСМиК», для Газпром нефтехима Салават</span></figcaption>
+          </figure>
+          <div class="project project--more">
+            <figcaption><b>И другие станции</b><span>Ленинградская, Калининская, Нововоронежская, Белоярская, Курская АЭС-2 · Шатурская, Пермская ТЭЦ-9, Курганская ТЭЦ-1 и другие</span></figcaption>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#e9edf2" id="gruppa" aria-label="Группа машиностроительных предприятий">
+      <div class="v-wrap">
+        <div class="use__head" data-v-in data-v-stagger="70">
+          <span class="v-label v-label--accent">Часть большого производства</span>
+          <h2 class="v-display v-display--lg">Входит в Группу машиностроительных предприятий</h2>
+          <p class="v-body v-soft">Поэтому одним договором закрываем детали трубопроводов, фланцы, арматуру, крепёж и котельное оборудование с заводскими допусками.</p>
+        </div>
+        <div class="group__grid" data-v-in data-v-stagger="70">
+          <div class="group__item"><b>СибГазСтройДеталь</b><span>г. Омск</span><small>Член Союза машиностроителей России</small></div>
+          <div class="group__item group__item--self"><b>ЭнергоАльянс</b><span>г. Нижний Новгород</span><small>Головной офис и склад готовой продукции</small></div>
+          <div class="group__item"><b>ЭнергоСтройДеталь · Бийский котельный завод</b><span>г. Бийск</span><small>Член Союза машиностроителей России</small></div>
+          <div class="group__item"><b>НХПТ</b><span>г. Омск</span><small>Член Союза машиностроителей России</small></div>
+          <div class="group__item"><b>Цимлянский машиностроительный завод</b><span>г. Цимлянск</span><small>Трубопроводная арматура</small></div>
+          <div class="group__item"><b>ВетроСтройДеталь</b><span>г. Волгодонск</span><small>Оборудование и металлоконструкции</small></div>
         </div>
       </div>
     </section>
